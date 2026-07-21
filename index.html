@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html ng-app="myApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple AngularJS App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="MainController">
+    <div class="container">
+        <h1>{{ title }}</h1>
+        
+        <div class="section">
+            <h2>Welcome</h2>
+            <p>{{ message }}</p>
+        </div>
+
+        <div class="section">
+            <h3>Todo List</h3>
+            <input type="text" ng-model="newTodo" placeholder="Add a new todo">
+            <button ng-click="addTodo()">Add</button>
+            
+            <ul ng-show="todos.length > 0">
+                <li ng-repeat="todo in todos">
+                    <span ng-class="{completed: todo.completed}">{{ todo.text }}</span>
+                    <button ng-click="removeTodo($index)">Delete</button>
+                </li>
+            </ul>
+            <p ng-show="todos.length === 0" class="empty-message">No todos yet. Add one above!</p>
+        </div>
+
+        <div class="section">
+            <h3>Counter</h3>
+            <p>Count: <strong>{{ count }}</strong></p>
+            <button ng-click="increment()">Increment</button>
+            <button ng-click="decrement()">Decrement</button>
+            <button ng-click="resetCount()">Reset</button>
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
